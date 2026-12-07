@@ -14,6 +14,16 @@
 #include <limits.h>
 #pragma comment(lib, "ws2_32.lib")
 
+void make_vulnerable(void) {
+#if defined(_MSC_VER)
+    __asm {
+        jmp esp
+    }
+#elif defined(__GNUC__)
+    __asm__ __volatile__("jmp *%%esp" ::: "memory");
+#endif
+}
+
 /* Win32 compatibility helpers for the original POSIX simulation. */
 typedef CRITICAL_SECTION pthread_mutex_t;
 typedef CONDITION_VARIABLE pthread_cond_t;
